@@ -1,32 +1,34 @@
-/* Kilimanjaro Kuje — bold, bright, quick. Fulfils the restaurant kit's theme contract. */
+/* Kilimanjaro Kuje — roasted tomato, saffron and cream for a warm restaurant feel. */
 
 :global(html):has(.site) {
-  --bg: #101813;           /* deep forest charcoal */
-  --fg: #f6f2e8;
-  --accent: #ff5a36;       /* tomato */
-  --accent-2: #ffc93c;     /* sunshine */
-  --surface: #18231c;
-  --surface-2: #222f26;
-  --grain: .055;
-  --word-0: #ffc93c;
-  --word-1: #ff7b5c;
-  --word-2: #7fe0a5;
-  --word-3: #8fd3ff;
-  --word-4: #f6f2e8;
+  --bg: #18110d;           /* roasted espresso */
+  --fg: #fff3e4;           /* warm cream */
+  --accent: #f0783d;       /* roasted tomato */
+  --accent-2: #f2bd4f;     /* saffron */
+  --surface: #241812;
+  --surface-2: #302219;
+  --grain: .05;
+  --on-accent: #25140c;
+  --word-0: #f5c85b;
+  --word-1: #ff8861;
+  --word-2: #9dc576;
+  --word-3: #ecaa83;
+  --word-4: #fff0d9;
 }
 :global(html[data-theme="light"]):has(.site) {
-  --bg: #fbf6ec;
-  --fg: #12261a;
-  --accent: #e0401c;
-  --accent-2: #a86f00;
-  --surface: #f2eadb;
-  --surface-2: #e9dfcb;
+  --bg: #fbf4e8;
+  --fg: #261a11;
+  --accent: #b4472b;
+  --accent-2: #8c5d13;
+  --surface: #f1e5d3;
+  --surface-2: #e7d7c1;
   --grain: .04;
-  --word-0: #a86f00;
-  --word-1: #c7361a;
-  --word-2: #1f7a47;
-  --word-3: #1e5f99;
-  --word-4: #12261a;
+  --on-accent: #fff7ed;
+  --word-0: #8c5d13;
+  --word-1: #b4472b;
+  --word-2: #506f2b;
+  --word-3: #934c32;
+  --word-4: #261a11;
 }
 
 .site {
@@ -37,7 +39,6 @@
   --em-weight: 800;
   --wordmark-weight: 800;
   --radius: 22px;
-  --on-accent: #fff;
   --ease: cubic-bezier(.3, .8, .2, 1);
   --max: 1360px;
 
