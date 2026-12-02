@@ -1,87 +1,106 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import ThemeToggle from "./theme-toggle";
+import { useEffect, type RefObject } from "react";
 
-const WORDS = ["Need branding?", "Need a website?", "Need an app?", "Need to grow?", "Need SEO?"];
+export type PendulumRefs = {
+  /** Element the pendulum fills; receives --amp and --glow, and is observed for visibility. */
+  root: RefObject<HTMLElement | null>;
+  pendulum: RefObject<HTMLDivElement | null>;
+  bob: RefObject<HTMLButtonElement | null>;
+  headline: RefObject<HTMLDivElement | null>;
+  layerA: RefObject<HTMLDivElement | null>;
+  layerB: RefObject<HTMLDivElement | null>;
+  flash: RefObject<HTMLDivElement | null>;
+};
 
-const REACH = 0.95; // the bob's centre swings across at least this fraction of the screen width
+export type PendulumOptions = {
+  /** Words painted on, one per swing. */
+  words: readonly string[];
+  /** CSS colour for each word, by index (cycles). Defaults to var(--word-0) … var(--word-4). */
+  colors?: readonly string[];
+  /** Fraction of the width the bob's centre sweeps across. */
+  reach?: number;
+  /** Seconds for one swing, left → right. */
+  swingTime?: number;
+};
+
 const MAX_AMP = 84; // degrees — never swing up past (near) horizontal
-const SWING_TIME = 2.2; // seconds for one swing (left → right)
-const OMEGA = Math.PI / SWING_TIME; // angle = amp * sin(OMEGA * t)
 const MAX_TILT = 6; // degrees of mouse parallax
 const MAX_EXTRA = 30; // extra degrees from pushes
 
-export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const pendRef = useRef<HTMLDivElement>(null);
-  const bobRef = useRef<HTMLButtonElement>(null);
-  const hlRef = useRef<HTMLDivElement>(null);
-  const layerARef = useRef<HTMLDivElement>(null);
-  const layerBRef = useRef<HTMLDivElement>(null);
-  const flashRef = useRef<HTMLDivElement>(null);
+const DEFAULT_COLORS = [0, 1, 2, 3, 4].map((i) => `var(--word-${i})`);
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/**
+ * Drives the pendulum hero: the swing, the word that is painted on behind the bob,
+ * pushes on the bob, mouse tilt, a reduced-motion cross-fade, and pausing off-screen.
+ * All DOM work happens here so the component stays declarative.
+ */
+export function usePendulum(refs: PendulumRefs, options: PendulumOptions) {
+  const { words, colors = DEFAULT_COLORS, reach = 0.95, swingTime = 2.2 } = options;
+  const wordsKey = words.join("\u0000");
+  const colorsKey = colors.join("\u0000");
 
   useEffect(() => {
-    const root = document.documentElement;
-    const hero = heroRef.current!;
-    const pend = pendRef.current!;
-    const bob = bobRef.current!;
-    const hl = hlRef.current!;
-    const flash = flashRef.current!;
-    let cur = layerARef.current!; // layer showing / revealing the current word
-    let old = layerBRef.current!; // layer holding the outgoing word
+    const host = refs.root.current!;
+    const pend = refs.pendulum.current!;
+    const bob = refs.bob.current!;
+    const hl = refs.headline.current!;
+    const flash = refs.flash.current!;
+    let cur = refs.layerA.current!; // layer showing / revealing the current word
+    let old = refs.layerB.current!; // layer holding the outgoing word
 
+    const WORDS = wordsKey.split("\u0000");
+    const COLORS = colorsKey.split("\u0000");
+    const OMEGA = Math.PI / swingTime; // angle = amp * sin(OMEGA * t)
     const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)");
 
     let idx = -1;
     let phase = -Math.PI / 2; // start at the left extreme
     let swing: number | null = null; // index of the swing in progress
     let dir = 1; // +1 sweeping right, -1 sweeping left
-    let extra = 0,
-      extraTarget = 0;
-    let tilt = 0,
-      tiltTarget = 0;
+    let extra = 0;
+    let extraTarget = 0;
+    let tilt = 0;
+    let tiltTarget = 0;
     let bounds = { l: 0, r: 0, w: 0 };
-    let last = 0,
-      raf = 0,
-      fadeTimer: ReturnType<typeof setInterval> | undefined;
-    let visible = true,
-      reduced = reducedMQ.matches;
+    let last = 0;
+    let raf = 0;
+    let fadeTimer: ReturnType<typeof setInterval> | undefined;
+    let visible = true;
+    let reduced = reducedMQ.matches;
     let disposed = false;
-    let baseAmp = 60; // degrees; recomputed by fitSwing()
+    let baseAmp = 60;
 
-    // Pick the amplitude so the bob reaches REACH of the width: len · sin(amp) = REACH · width / 2.
+    // Amplitude such that the bob reaches `reach` of the width: len · sin(amp) = reach · width / 2.
     function fitSwing() {
       const len = pend.offsetHeight;
-      const half = (hero.clientWidth * REACH) / 2;
+      host.style.setProperty("--len-px", `${len}px`);
+      const half = (host.clientWidth * reach) / 2;
       baseAmp = Math.min(MAX_AMP, (Math.asin(Math.min(1, half / len)) * 180) / Math.PI);
-      hero.style.setProperty("--amp", `${baseAmp.toFixed(2)}deg`);
+      host.style.setProperty("--amp", `${baseAmp.toFixed(2)}deg`);
     }
-    fitSwing();
 
-    // Each word gets its own colour from the active theme's palette (--word-0 … --word-4 in
-    // globals.css). Using var() means a theme switch recolours the words on screen instantly.
+    // Colours are CSS values (usually var()), so a theme switch recolours the word in place.
     const paintColor = (layer: HTMLElement, i: number) => {
-      layer.style.color = `var(--word-${i})`;
-      hero.style.setProperty("--glow", `var(--word-${i})`);
+      const c = COLORS[i % COLORS.length];
+      layer.style.color = c;
+      host.style.setProperty("--glow", c);
     };
-
     const text = (layer: HTMLElement, t: string) => {
       layer.firstElementChild!.textContent = t;
     };
-    const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
     const inset = (right: number, left: number) =>
       `inset(-40% ${clamp(right, 0, bounds.w)}px -40% ${clamp(left, 0, bounds.w)}px)`;
-
-    function resetStyle(el: HTMLElement) {
+    const resetStyle = (el: HTMLElement) => {
       el.style.clipPath = el.style.filter = el.style.transform = el.style.opacity = "";
-    }
+    };
 
-    // Horizontal span (px, relative to .hl) covered by the outgoing + incoming words.
+    // Horizontal span (px, relative to the headline) covered by the outgoing + incoming words.
     function measure() {
       const box = hl.getBoundingClientRect();
-      let l = Infinity,
-        r = -Infinity;
+      let l = Infinity;
+      let r = -Infinity;
       for (const layer of [cur, old]) {
         const span = layer.firstElementChild!;
         if (!span.textContent) continue;
@@ -115,7 +134,7 @@ export default function Hero() {
     // p: 0 → 1 progress of the current swing (follows the bob's horizontal position).
     function paint(p: number) {
       const { l, r, w } = bounds;
-      const band = Math.max(40, bob.offsetWidth * 1.1); // orange "wet paint" behind the edge
+      const band = Math.max(40, bob.offsetWidth * 1.1); // accent "wet paint" behind the edge
       const x = dir > 0 ? l + (r - l) * p : r - (r - l) * p;
 
       if (dir > 0) {
@@ -165,8 +184,8 @@ export default function Hero() {
 
     function startMotion() {
       stop();
-      root.classList.remove("rm");
-      if (idx < 0) text(cur, ""); // first swing paints "Need branding?" onto a blank stage
+      delete host.dataset.motion;
+      if (idx < 0) text(cur, ""); // the first swing paints the first word onto a blank stage
       text(old, "");
       resetStyle(cur);
       resetStyle(old);
@@ -180,7 +199,7 @@ export default function Hero() {
 
     function startReduced() {
       stop();
-      root.classList.add("rm");
+      host.dataset.motion = "reduced";
       pend.style.transform = "rotate(0deg)";
       if (idx < 0) idx = 0;
       text(cur, WORDS[idx]);
@@ -207,9 +226,9 @@ export default function Hero() {
     function push() {
       if (reduced) return;
       extraTarget = Math.min(MAX_EXTRA, extraTarget + 18);
-      bob.classList.remove("pushed");
+      delete bob.dataset.pushed;
       void bob.offsetWidth; // restart the squash animation
-      bob.classList.add("pushed");
+      bob.dataset.pushed = "";
     }
     const onPointerDown = (e: PointerEvent) => {
       e.preventDefault();
@@ -260,8 +279,9 @@ export default function Hero() {
         raf = 0;
       }
     });
-    io.observe(hero);
+    io.observe(host);
 
+    fitSwing();
     start();
 
     return () => {
@@ -275,60 +295,8 @@ export default function Hero() {
       document.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);
       reducedMQ.removeEventListener("change", onReducedChange);
-      root.classList.remove("rm");
     };
-  }, []);
-
-  return (
-    <section className="hero" id="top" ref={heroRef}>
-      <header>
-        <a className="logo" href="#top" aria-label="orbitstudio home">
-          orbit<b>studio</b>
-        </a>
-        <div className="header-actions">
-          <ThemeToggle />
-          <a className="pill" href="#contact">
-            <i aria-hidden="true" />
-            Let&apos;s talk
-          </a>
-        </div>
-      </header>
-
-      <div className="arc" aria-hidden="true" />
-      <div className="pivot" aria-hidden="true" />
-      <div className="pendulum" ref={pendRef}>
-        <div className="rod" aria-hidden="true" />
-        <button className="bob" ref={bobRef} type="button" aria-label="Give the pendulum a push" />
-      </div>
-
-      <div className="stage">
-        <h1 className="sr-only">Need branding, a website, an app, growth or SEO? We got you.</h1>
-        <div className="hl" ref={hlRef} aria-hidden="true">
-          <div className="layer" ref={layerARef}>
-            <span>Need branding?</span>
-          </div>
-          <div className="layer" ref={layerBRef}>
-            <span />
-          </div>
-          <div className="layer flash" ref={flashRef}>
-            <span />
-          </div>
-        </div>
-        <p className="sub" aria-hidden="true">
-          We got you.
-        </p>
-        <a className="cta" href="#contact">
-          Start a project{" "}
-          <span className="arr" aria-hidden="true">
-            →
-          </span>
-        </a>
-      </div>
-
-      <footer>
-        <span>Design · Development · Growth</span>
-        <span>orbitstudio.co</span>
-      </footer>
-    </section>
-  );
+    // Refs are stable; words and colours are compared by value so callers needn't memoise them.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wordsKey, colorsKey, reach, swingTime]);
 }

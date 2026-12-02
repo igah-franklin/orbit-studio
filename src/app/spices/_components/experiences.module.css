@@ -1,0 +1,84 @@
+.cards {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.card {
+  display: grid; grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 1px solid var(--line); border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform .7s var(--ease), border-color .4s, box-shadow .7s var(--ease);
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--hue) 60%, transparent);
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--hue) 55%, transparent);
+  outline: none;
+}
+
+/* Abstract "fire" artwork in each card's spice colour — no photography needed. */
+.art {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  display: grid; place-items: end start;
+  padding: 24px 28px;
+  background:
+    radial-gradient(90% 70% at 50% 120%, color-mix(in srgb, var(--hue) 85%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 80% 10%, color-mix(in srgb, var(--hue) 22%, transparent), transparent 70%),
+    var(--surface-2);
+  transition: background-color .5s;
+}
+.flame {
+  position: absolute; left: 50%; bottom: -30%;
+  width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hue), #fff 30%) 0%, var(--hue) 35%, transparent 70%);
+  filter: blur(28px);
+  translate: -50% 0;
+  animation: flicker 6s ease-in-out infinite alternate;
+  opacity: .8;
+}
+.card:nth-child(2) .flame, li:nth-child(2) .flame { animation-delay: -2s; }
+li:nth-child(3) .flame { animation-delay: -4s; }
+@keyframes flicker {
+  0%   { transform: scale(1) translateX(0); }
+  50%  { transform: scale(1.12, 1.25) translateX(-4%); }
+  100% { transform: scale(.95, 1.1) translateX(5%); }
+}
+.big {
+  position: relative;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(80px, 9vw, 150px); line-height: .8; letter-spacing: -.04em;
+  color: var(--fg);
+  mix-blend-mode: overlay;
+  transition: transform .8s var(--ease);
+}
+.card:hover .big { transform: translateY(-8px); }
+
+.body {
+  display: grid; align-content: start; gap: 12px;
+  padding: 28px 28px 32px;
+}
+.meta { font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -.03em; line-height: 1;
+}
+.text { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.more {
+  display: inline-flex; gap: 8px; margin-top: 12px;
+  font-size: 14px; font-weight: 600;
+  color: var(--accent);
+}
+.more span { transition: transform .35s var(--ease); }
+.card:hover .more span { transform: translateX(5px); }
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: 1fr; }
+  .art { aspect-ratio: 16 / 8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+}

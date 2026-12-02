@@ -1,0 +1,141 @@
+/*
+ * Spices by VII — design tokens and shared primitives.
+ * Palette lives on <html> while the site is mounted so the body, theme reveal and
+ * shared components (pendulum, toggle, grain) all pick it up.
+ */
+
+:global(html):has(.site) {
+  --bg: #120c08;            /* roasted */
+  --fg: #f2e8d9;            /* parchment */
+  --accent: #e0562a;        /* paprika ember */
+  --gold: #e3a73f;          /* saffron */
+  --surface: #1a120c;
+  --surface-2: #22180f;
+  --grain: .09;
+  --word-0: #f2b54f;        /* saffron   */
+  --word-1: #ff8a5c;        /* paprika   */
+  --word-2: #f2d16b;        /* turmeric  */
+  --word-3: #b6d394;        /* cardamom  */
+  --word-4: #ee9aa8;        /* sumac     */
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #f4ebdd;
+  --fg: #22160d;
+  --accent: #c2461b;
+  --gold: #a1650c;
+  --surface: #ece0cc;
+  --surface-2: #e4d5bd;
+  --grain: .07;
+  --word-0: #9a5a05;
+  --word-1: #b23a12;
+  --word-2: #7d6300;
+  --word-3: #4d6a2a;
+  --word-4: #9b2f4b;
+}
+
+.site {
+  --serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --max: 1360px;
+
+  /* pendulum hero typography */
+  --pendulum-font: var(--serif);
+  --pendulum-weight: 500;
+  --pendulum-tracking: -.035em;
+  --pendulum-sub-font: var(--serif);
+  --pendulum-sub-style: italic;
+  --pendulum-sub-weight: 300;
+  --pendulum-h: clamp(44px, 8.4vw, 160px);
+
+  min-height: 100svh;
+  font-feature-settings: "ss01", "cv11";
+}
+@media (max-width: 640px) {
+  .site { --pendulum-h: 10.6vw; }
+}
+
+.site ::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- layout ---------- */
+.container {
+  width: 100%; max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.section {
+  position: relative;
+  padding-block: clamp(88px, 14vh, 168px);
+}
+.rule { border-top: 1px solid var(--line); }
+
+/* ---------- type ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .26em;
+  color: var(--muted);
+}
+.numeral {
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; letter-spacing: .02em; text-transform: none;
+  color: var(--accent);
+}
+.eyebrow .numeral::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 28px; height: 1px; margin-left: 14px;
+  background: var(--line);
+}
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 104px);
+  line-height: .98; letter-spacing: -.035em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+.title em { font-style: italic; font-weight: 300; color: var(--accent); }
+.lede {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- section heading ---------- */
+.heading {
+  display: grid; gap: 28px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-bottom: clamp(48px, 8vh, 88px);
+}
+.heading > div { display: grid; gap: 22px; }
+@media (max-width: 860px) {
+  .heading { grid-template-columns: 1fr; }
+}
+
+/* ---------- buttons ---------- */
+.button {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .7em;
+  height: 52px; padding: 0 28px;
+  border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent); color: var(--bg);
+  font-size: 14px; font-weight: 600; letter-spacing: -.005em;
+  cursor: pointer;
+  transition: color .35s var(--ease), border-color .35s;
+}
+.button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--fg);
+  transform: translateY(101%); transition: transform .45s var(--ease);
+}
+.button:hover::before, .button:focus-visible::before { transform: none; }
+.button:hover, .button:focus-visible { border-color: var(--fg); outline: none; }
+.button:disabled { opacity: .6; cursor: progress; }
+
+.ghost {
+  background: transparent; color: var(--fg); border-color: var(--line);
+}
+.ghost::before { background: var(--accent); }
+.ghost:hover, .ghost:focus-visible { color: var(--bg); border-color: var(--accent); }
+
+.arrow { transition: transform .35s var(--ease); }
+.button:hover .arrow, a:hover > .arrow { transform: translateX(4px); }

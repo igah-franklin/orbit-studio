@@ -1,0 +1,94 @@
+/* Orbit Studio landing page: palette, hero chrome and contact. */
+
+/* Palette, applied to <html> while this page is mounted so body + theme reveal match. */
+:global(html):has(.site) {
+  --bg: #0e0e0e;
+  --fg: #f4f1ec;
+  --accent: #ff6a2b;
+  --grain: .085;
+  /* one colour per reveal, tuned to sit on the dark background */
+  --word-0: #f4f1ec;   /* bone   */
+  --word-1: #ffb38f;   /* peach  */
+  --word-2: #c4b5ff;   /* lilac  */
+  --word-3: #92e3bf;   /* mint   */
+  --word-4: #8cc8ff;   /* sky    */
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #f4f1ec;
+  --fg: #16130f;
+  --accent: #f05a1a;
+  --grain: .06;
+  --word-0: #16130f;   /* ink    */
+  --word-1: #a3360c;   /* rust   */
+  --word-2: #5b2a9e;   /* plum   */
+  --word-3: #1d6646;   /* forest */
+  --word-4: #1f45a8;   /* cobalt */
+}
+
+.site { min-height: 100svh; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 560px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bar {
+  position: relative; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--pad);
+}
+
+.logo { font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -.035em; font-weight: 400; }
+.logo b { font-weight: 800; }
+
+.actions { display: flex; align-items: center; gap: 12px; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .65em;
+  padding: .8em 1.35em;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 14px; font-weight: 500; letter-spacing: -.01em;
+  transition: background .3s, border-color .3s, color .3s;
+}
+.pill i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  transition: background .3s, box-shadow .3s;
+}
+.pill:hover, .pill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); outline: none; }
+.pill:hover i, .pill:focus-visible i { background: var(--bg); box-shadow: none; }
+
+.foot {
+  font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .24em;
+  color: var(--muted);
+}
+
+/* ---------- contact ---------- */
+.contact {
+  position: relative;
+  min-height: 80vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: clamp(18px, 3vh, 32px);
+  padding: clamp(60px, 12vh, 140px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .24em; color: var(--muted); }
+.contact h2 { font-size: clamp(48px, 10vw, 190px); font-weight: 800; letter-spacing: -.055em; line-height: .95; }
+.contact h2 em { font-style: normal; font-weight: 300; }
+.mail {
+  font-size: clamp(20px, 3vw, 44px); font-weight: 400; letter-spacing: -.03em;
+  border-bottom: 2px solid var(--accent); padding-bottom: .1em;
+  transition: color .3s;
+}
+.mail:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .pill { font-size: 13px; padding: .7em 1.1em; }
+  .foot { flex-direction: column; gap: 8px; font-size: 10px; letter-spacing: .2em; }
+}

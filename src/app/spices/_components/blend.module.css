@@ -1,0 +1,161 @@
+.blend {
+  background:
+    radial-gradient(70% 60% at 20% 60%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    var(--surface);
+  border-block: 1px solid var(--line);
+  transition: background-color .5s;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 7vw, 120px);
+  align-items: center;
+}
+
+/* ---------- wheel ---------- */
+.wheel {
+  --spin: 120s;
+  container-type: inline-size;
+  position: relative;
+  width: 100%; max-width: 580px; aspect-ratio: 1;
+  margin-inline: auto;
+}
+.rings, .rings::before, .rings::after {
+  position: absolute; border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--fg) 14%, transparent);
+}
+.rings { inset: 10%; }
+.rings::before { content: ""; inset: 22%; border-style: solid; border-color: color-mix(in srgb, var(--fg) 8%, transparent); }
+.rings::after { content: ""; inset: -8%; border-style: solid; border-color: color-mix(in srgb, var(--fg) 5%, transparent); }
+
+/* The orbit turns; each node's content turns back the same amount so labels stay upright. */
+.orbit { position: absolute; inset: 0; animation: orbit var(--spin) linear infinite; }
+.wheel:hover :is(.orbit, .upright),
+.wheel:focus-within :is(.orbit, .upright) { animation-play-state: paused; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes upright { to { transform: rotate(-360deg); } }
+
+/* Zero-size anchor on the orbit; radius in container units (40% of the wheel's width). */
+.node {
+  --angle: calc(var(--i) * 360deg / var(--n));
+  --d: 56px;                                   /* disc diameter */
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0; padding: 0;
+  border: 0; background: none; cursor: pointer;
+  transform: rotate(var(--angle)) translateY(-40cqi) rotate(calc(var(--angle) * -1));
+}
+.upright {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  animation: upright var(--spin) linear infinite;
+}
+.disc {
+  position: absolute;
+  left: calc(var(--d) / -2); top: calc(var(--d) / -2);
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c), #fff 45%) 0%, var(--c) 45%, color-mix(in srgb, var(--c), #000 35%) 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent),
+    0 10px 30px -10px color-mix(in srgb, var(--c) 80%, transparent);
+  transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), box-shadow .4s, opacity .4s;
+}
+.nodeLabel {
+  position: absolute; left: 0; top: calc(var(--d) / 2 + 10px);
+  transform: translateX(-50%);
+  font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color .3s, opacity .4s;
+}
+.node:focus-visible { outline: none; }
+.node:focus-visible .disc { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+.node[data-on] .disc {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--c), 0 16px 40px -8px var(--c);
+}
+.node[data-on] .nodeLabel { color: var(--fg); }
+.layout[data-active] .node:not([data-on]) :is(.disc, .nodeLabel) { opacity: .35; }
+
+.core {
+  position: absolute; left: 50%; top: 50%;
+  width: 40%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid; place-content: center; justify-items: center; gap: 6px;
+  border-radius: 50%;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+}
+.core strong {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(22px, 5cqi, 34px); letter-spacing: -.02em; line-height: 1.05;
+}
+.core .coreMark {
+  font-style: italic; font-weight: 300;
+  font-size: clamp(48px, 15cqi, 96px); letter-spacing: -.03em; color: var(--accent);
+}
+.core span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.core .coreNum { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--accent); }
+
+/* ---------- list ---------- */
+.list { list-style: none; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); }
+.row {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num name origin"
+    "num note origin"
+    "num desc desc";
+  column-gap: 16px;
+  padding: 20px 4px;
+  border: 0; background: none; text-align: left; cursor: pointer;
+}
+.row::before {                      /* swatch bar that grows in on focus */
+  content: ""; position: absolute; left: -16px; top: 22px; bottom: 22px; width: 3px; border-radius: 3px;
+  background: var(--c);
+  transform: scaleY(0); transition: transform .4s var(--ease);
+}
+.row[data-on]::before { transform: scaleY(1); }
+.row:focus-visible { outline: none; background: color-mix(in srgb, var(--fg) 4%, transparent); }
+
+.rowNum { grid-area: num; font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--accent); padding-top: 8px; }
+.rowName {
+  grid-area: name;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.025em; line-height: 1.15;
+  transition: transform .4s var(--ease);
+}
+.row[data-on] .rowName { transform: translateX(6px); }
+.rowNote { grid-area: note; font-size: 13px; color: var(--muted); }
+.rowOrigin {
+  grid-area: origin; align-self: center;
+  font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted);
+}
+.rowDesc {
+  grid-area: desc;
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .5s var(--ease);
+}
+.rowDesc > span {
+  overflow: hidden;
+  font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--fg) 78%, transparent);
+  max-width: 52ch;
+}
+.row[data-on] .rowDesc { grid-template-rows: 1fr; }
+.row[data-on] .rowDesc > span { padding-top: 12px; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .wheel { max-width: 460px; }
+}
+@media (max-width: 520px) {
+  .node { --d: 40px; }
+  .nodeLabel { font-size: 9px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .upright { animation: none; }
+}

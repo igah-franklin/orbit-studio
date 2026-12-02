@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
+import styles from "./theme-toggle.module.css";
 import { THEME_STORAGE_KEY as STORAGE_KEY } from "./theme-script";
 
 type Theme = "light" | "dark";
@@ -20,7 +21,8 @@ function subscribe(onChange: () => void) {
   return () => mo.disconnect();
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className }: { className?: string }) {
+  const maskId = useId();
   const theme = useSyncExternalStore<Theme | null>(subscribe, currentTheme, () => null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
@@ -69,14 +71,19 @@ export default function ThemeToggle() {
   const label = theme === "light" ? "Switch to dark theme" : theme === "dark" ? "Switch to light theme" : "Toggle theme";
 
   return (
-    <button ref={btnRef} type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+    <button
+      ref={btnRef}
+      type="button"
+      data-theme-toggle
+      className={className ? `${styles.toggle} ${className}` : styles.toggle}
+      onClick={toggle} aria-label={label} title={label}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <mask id="theme-toggle-moon">
+        <mask id={maskId}>
           <rect width="24" height="24" fill="#fff" />
-          <circle className="tt-cut" cx="30" cy="6" r="7" fill="#000" />
+          <circle className={styles.cut} cx="30" cy="6" r="7" fill="#000" />
         </mask>
-        <circle className="tt-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-toggle-moon)" />
-        <g className="tt-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle className={styles.core} cx="12" cy="12" r="5" fill="currentColor" mask={`url(#${maskId})`} />
+        <g className={styles.rays} stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <line x1="12" y1="1.5" x2="12" y2="3.5" />
           <line x1="12" y1="20.5" x2="12" y2="22.5" />
           <line x1="1.5" y1="12" x2="3.5" y2="12" />

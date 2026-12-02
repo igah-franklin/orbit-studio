@@ -1,0 +1,106 @@
+.card {
+  display: grid; gap: 22px;
+  padding: clamp(24px, 3.4vw, 44px);
+  border: 1px solid var(--line); border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 50px 100px -60px rgba(0, 0, 0, .6);
+  transition: background-color .5s;
+}
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.field { display: grid; gap: 10px; border: 0; min-width: 0; }
+.field > span, .field legend {
+  font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted);
+}
+.field legend { margin-bottom: 10px; }
+.field em { font-style: normal; font-weight: 400; letter-spacing: .06em; text-transform: none; opacity: .7; margin-left: 6px; }
+
+.field input:not([type="radio"]), .field textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  font-size: 16px;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.field textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--fg) 35%, transparent); }
+.field input:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.field input[type="date"]::-webkit-calendar-picker-indicator { filter: var(--picker-filter, none); cursor: pointer; }
+:global(html:not([data-theme="light"])) .field input[type="date"] { --picker-filter: invert(1); }
+
+/* guests stepper */
+.stepper {
+  display: grid; grid-template-columns: 52px 1fr 52px; align-items: center;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  height: 52px;
+}
+.stepper button {
+  height: 100%; border: 0; background: none; cursor: pointer;
+  font-size: 20px; color: var(--fg);
+  border-radius: 14px;
+  transition: background .2s, color .2s;
+}
+.stepper button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.stepper output {
+  text-align: center;
+  font-family: var(--serif); font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* time chips */
+.times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.time { position: relative; }
+.time input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.time span {
+  display: grid; place-items: center;
+  height: 44px; border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+.time:hover span { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+.time input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.time input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+.time input:active + span { transform: scale(.96); }
+
+.submit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 6px; }
+.submit p { font-size: 13px; color: var(--muted); }
+.submit a { color: var(--fg); border-bottom: 1px solid var(--accent); }
+
+/* confirmation */
+.done { justify-items: start; gap: 18px; padding-block: clamp(40px, 6vw, 72px); }
+.done h3 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 48px); letter-spacing: -.03em;
+}
+.done p { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 44ch; }
+.done b { color: var(--fg); font-weight: 600; }
+.seal {
+  display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--accent);
+  animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.seal svg { width: 28px; height: 28px; fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.seal path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .5s .3s ease-out forwards; }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: 1fr; }
+  .times { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal, .seal path { animation: none; stroke-dashoffset: 0; }
+}

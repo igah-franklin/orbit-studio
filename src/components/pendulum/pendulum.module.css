@@ -1,0 +1,169 @@
+/*
+ * Pendulum hero. Fills its positioned parent.
+ *
+ * Inherited theme tokens: --fg, --accent, --glow (set by the hook), --word-0…4.
+ * Optional hooks a site may set on any ancestor:
+ *   --pendulum-font, --pendulum-weight, --pendulum-tracking, --pendulum-style   headline
+ *   --pendulum-sub-font, --pendulum-sub-weight, --pendulum-sub-style            subline
+ *   --pendulum-h          headline size        --pendulum-text-at   headline's distance from the pivot
+ *   --pendulum-bob        bob diameter
+ */
+.root {
+  --pivot: 18px;
+  --text-at: var(--pendulum-text-at, clamp(220px, 50svh, 560px));
+  --bob: var(--pendulum-bob, clamp(64px, 8.5vw, 132px));
+  --h: var(--pendulum-h, clamp(44px, 9vw, 172px));
+  --amp: 60deg;                 /* set by the hook so the bob reaches 95% of the width */
+
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 50% var(--text-at), color-mix(in srgb, var(--glow) 9%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 50% 110%, color-mix(in srgb, var(--fg) 3.5%, transparent), transparent 70%);
+  transition: --glow 1.2s ease;
+}
+
+/* ---------- pendulum ---------- */
+.arc {
+  position: absolute; z-index: 0;
+  left: 50%; top: var(--pivot);
+  width: calc(var(--len-px, 70svh) * 2); height: calc(var(--len-px, 70svh) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--fg) 13%, transparent);
+  /* show the dashed track only across the swing, fading out past each extreme */
+  -webkit-mask: conic-gradient(transparent 0 calc(158deg - var(--amp)), #000 calc(180deg - var(--amp)) calc(180deg + var(--amp)), transparent calc(202deg + var(--amp)));
+          mask: conic-gradient(transparent 0 calc(158deg - var(--amp)), #000 calc(180deg - var(--amp)) calc(180deg + var(--amp)), transparent calc(202deg + var(--amp)));
+}
+
+.pivot {
+  position: absolute; z-index: 4;
+  left: 50%; top: var(--pivot);
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--fg) 7%, transparent);
+  transition: background-color .5s ease;
+}
+
+/* Behind the text: the rod carries the bob down to 10% above the bottom. */
+.pendulum {
+  position: absolute; z-index: 1;
+  left: 50%; top: var(--pivot);
+  width: 0; height: calc(90% - var(--pivot) - var(--bob) / 2);
+  transform-origin: top center;
+  will-change: transform;
+}
+.rod {
+  position: absolute; left: -.5px; top: 0;
+  width: 1px; height: calc(100% - var(--bob) / 2);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--fg) 85%, transparent), color-mix(in srgb, var(--fg) 40%, transparent));
+}
+.bob {
+  position: absolute;
+  left: calc(var(--bob) / -2);
+  top: calc(100% - var(--bob) / 2);
+  width: var(--bob); height: var(--bob);
+  border: 0; border-radius: 50%;
+  cursor: pointer; pointer-events: auto;
+  background: radial-gradient(circle at 34% 30%,
+    color-mix(in srgb, var(--accent), #fff 50%) 0%,
+    color-mix(in srgb, var(--accent), #fff 15%) 28%,
+    var(--accent) 52%,
+    color-mix(in srgb, var(--accent), #000 22%) 100%);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 90px color-mix(in srgb, var(--accent) 38%, transparent),
+    0 0 180px color-mix(in srgb, var(--accent) 18%, transparent),
+    inset -6px -10px 22px color-mix(in srgb, var(--accent), #000 65%);
+  -webkit-tap-highlight-color: transparent;
+}
+.bob::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--accent); opacity: 0;
+}
+.bob:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
+.bob[data-pushed] { animation: squash .45s cubic-bezier(.3, 1.6, .5, 1); }
+.bob[data-pushed]::after { animation: ripple .7s ease-out; }
+@keyframes squash { 0% { transform: scale(1); } 30% { transform: scale(.86); } 100% { transform: scale(1); } }
+@keyframes ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+
+/* ---------- headline ---------- */
+.stage {
+  position: absolute; z-index: 2; left: 0; right: 0;
+  top: calc(var(--pivot) + var(--text-at) - var(--h) * .56);
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.headline {
+  position: relative; width: 100%;
+  height: calc(var(--h) * 1.12);
+  font-size: var(--h); line-height: 1.12;
+}
+.layer {
+  position: absolute; inset: 0;
+  display: flex; justify-content: center; align-items: center;
+  white-space: nowrap;
+  font-family: var(--pendulum-font, inherit);
+  font-weight: var(--pendulum-weight, 800);
+  font-style: var(--pendulum-style, normal);
+  letter-spacing: var(--pendulum-tracking, -.055em);
+  will-change: clip-path, filter, transform;
+  transition: color .5s ease;
+}
+.layer span { display: inline-block; padding-right: .05em; }
+.flash { color: var(--accent); z-index: 3; text-shadow: 0 0 30px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+.sub {
+  margin-top: calc(var(--h) * .14);
+  font-family: var(--pendulum-sub-font, inherit);
+  font-size: clamp(24px, 3.7vw, 66px);
+  font-weight: var(--pendulum-sub-weight, 300);
+  font-style: var(--pendulum-sub-style, normal);
+  letter-spacing: -.035em;
+}
+.actions {
+  pointer-events: auto;
+  margin-top: clamp(18px, 3vh, 34px);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px;
+}
+
+.cta {
+  display: inline-flex; align-items: center; gap: .6em;
+  font-size: 15px; font-weight: 500;
+  color: var(--muted);
+  position: relative; padding-bottom: 4px;
+  transition: color .3s;
+}
+.cta::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--accent); transform: scaleX(.25); transform-origin: left;
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.cta:hover, .cta:focus-visible { color: var(--fg); outline: none; }
+.cta:hover::after, .cta:focus-visible::after { transform: scaleX(1); }
+.arr { transition: transform .3s; }
+.cta:hover .arr { transform: translateX(4px); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px) {
+  .root {
+    --pivot: 14px;
+    --text-at: var(--pendulum-text-at, clamp(180px, 44svh, 400px));
+    --bob: var(--pendulum-bob, 58px);
+    --h: var(--pendulum-h, 11.4vw);
+  }
+  .sub { font-size: 7.4vw; }
+}
+@media (max-height: 620px) and (min-width: 641px) {
+  .root { --text-at: var(--pendulum-text-at, 42svh); --h: var(--pendulum-h, clamp(40px, 7vw, 120px)); }
+}
+
+/* ---------- reduced motion (set by the hook) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bob[data-pushed], .bob[data-pushed]::after { animation: none; }
+}
+.root[data-motion="reduced"] .bob { cursor: default; }
+.root[data-motion="reduced"] .layer { transition: opacity .9s ease, color .5s ease; clip-path: none !important; filter: none !important; transform: none !important; }
+.root[data-motion="reduced"] .flash { display: none; }

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import "./globals.css";
-import { themeInitScript } from "./theme-script";
+import { themeInitScript } from "@/components/theme/theme-script";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
