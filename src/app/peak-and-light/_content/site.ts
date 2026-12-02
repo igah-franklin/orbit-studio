@@ -28,7 +28,7 @@ export const content: RestaurantContent = {
     footnote: ["Breakfast · Lunch · Dinner", "Reservations open"],
     primary: { label: "Reserve a table", href: "#visit" },
     secondary: { label: "See the menu", href: "#menu" },
-    image: "/restaurants/peak-and-light/hero.jpg",
+    image: "/restaurants/peak-and-light/mains.jpg",
   },
 
   marquee: [

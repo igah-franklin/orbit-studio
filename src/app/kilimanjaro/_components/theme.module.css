@@ -1,13 +1,13 @@
 /* Kilimanjaro Kuje — bold, bright, quick. Fulfils the restaurant kit's theme contract. */
 
 :global(html):has(.site) {
-  --bg: #0c1510;           /* deep leaf */
+  --bg: #101813;           /* deep forest charcoal */
   --fg: #f6f2e8;
   --accent: #ff5a36;       /* tomato */
   --accent-2: #ffc93c;     /* sunshine */
-  --surface: #122018;
-  --surface-2: #182a1f;
-  --grain: .06;
+  --surface: #18231c;
+  --surface-2: #222f26;
+  --grain: .055;
   --word-0: #ffc93c;
   --word-1: #ff7b5c;
   --word-2: #7fe0a5;

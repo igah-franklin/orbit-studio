@@ -28,7 +28,7 @@ export const content: RestaurantContent = {
     footnote: ["Soups · Swallows · Rice · Grills", "Dine in & takeaway"],
     primary: { label: "Find us", href: "#visit" },
     secondary: { label: "See the menu", href: "#menu" },
-    image: "/restaurants/nicodelish/hero.jpg",
+    image: "/restaurants/nicodelish/rice.jpg",
   },
 
   marquee: [

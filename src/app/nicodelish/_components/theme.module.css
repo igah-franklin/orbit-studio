@@ -1,13 +1,13 @@
-/* NicoDelish — adire indigo and palm-oil gold. Fulfils the restaurant kit's theme contract. */
+/* NicoDelish — roasted clove, palm oil and garri gold. Fulfils the restaurant kit's theme contract. */
 
 :global(html):has(.site) {
-  --bg: #0d1028;           /* adire indigo */
-  --fg: #f7efe0;           /* fresh cream */
+  --bg: #19120f;           /* roasted clove */
+  --fg: #fff3e5;           /* fresh cream */
   --accent: #f2862e;       /* palm oil */
   --accent-2: #f3c969;     /* garri gold */
-  --surface: #131737;
-  --surface-2: #1a1f45;
-  --grain: .08;
+  --surface: #241915;
+  --surface-2: #30221b;
+  --grain: .06;
   --word-0: #f3c969;
   --word-1: #ff9b5e;
   --word-2: #b9de7a;
