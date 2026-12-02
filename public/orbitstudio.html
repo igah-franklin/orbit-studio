@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit Studio — we got you</title>
+<meta name="description" content="Branding, websites, apps and growth for ambitious companies.">
+<meta name="theme-color" content="#ff6a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --fg: #f4f1ec;
+    --muted: rgba(244, 241, 236, .55);
+    --line: rgba(244, 241, 236, .16);
+    --accent: #ff6a2b;
+
+    --pivot: 18px;                              /* distance of pivot from top */
+    --len: clamp(220px, 50svh, 560px);          /* rod length */
+    --bob: clamp(64px, 8.5vw, 132px);           /* bob diameter */
+    --h: clamp(44px, 9vw, 172px);               /* headline size */
+    --pad: clamp(20px, 3.2vw, 48px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Inter Tight", "Space Grotesk", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ---------- grain ---------- */
+  .grain {
+    position: fixed; inset: -50%;
+    pointer-events: none; z-index: 50; opacity: .085;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-3%, 2%); }
+    40%  { transform: translate(2%, -3%); }
+    60%  { transform: translate(-2%, -1%); }
+    80%  { transform: translate(3%, 3%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    height: 100vh; height: 100svh;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(60% 45% at 50% 0%, rgba(255, 106, 43, .07), transparent 70%),
+      radial-gradient(80% 60% at 50% 110%, rgba(255, 255, 255, .035), transparent 70%);
+  }
+
+  header, footer {
+    position: relative; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--pad);
+  }
+
+  .logo { font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -.035em; font-weight: 400; }
+  .logo b { font-weight: 800; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: .65em;
+    padding: .8em 1.35em;
+    border: 1px solid var(--line); border-radius: 999px;
+    font-size: 14px; font-weight: 500; letter-spacing: -.01em;
+    transition: background .3s, border-color .3s, color .3s;
+  }
+  .pill i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+    transition: background .3s, box-shadow .3s;
+  }
+  .pill:hover, .pill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); outline: none; }
+  .pill:hover i, .pill:focus-visible i { background: var(--bg); box-shadow: none; }
+
+  footer {
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: .24em;
+    color: var(--muted);
+  }
+
+  /* ---------- pendulum ---------- */
+  .arc {
+    position: absolute; z-index: 1; pointer-events: none;
+    left: 50%; top: var(--pivot);
+    width: calc(var(--len) * 2); height: calc(var(--len) * 2);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px dashed rgba(244, 241, 236, .13);
+    -webkit-mask: conic-gradient(transparent 0 128deg, #000 150deg 210deg, transparent 232deg);
+            mask: conic-gradient(transparent 0 128deg, #000 150deg 210deg, transparent 232deg);
+  }
+
+  .pivot {
+    position: absolute; z-index: 4;
+    left: 50%; top: var(--pivot);
+    width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--fg);
+    box-shadow: 0 0 0 6px rgba(244, 241, 236, .07);
+  }
+
+  .pendulum {
+    position: absolute; z-index: 3;
+    left: 50%; top: var(--pivot);
+    width: 0; height: var(--len);
+    transform-origin: top center;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .rod {
+    position: absolute; left: -.5px; top: 0;
+    width: 1px; height: calc(100% - var(--bob) / 2);
+    background: linear-gradient(to bottom, rgba(244, 241, 236, .85), rgba(244, 241, 236, .4));
+  }
+  .bob {
+    position: absolute;
+    left: calc(var(--bob) / -2);
+    top: calc(100% - var(--bob) / 2);
+    width: var(--bob); height: var(--bob);
+    border: 0; border-radius: 50%;
+    cursor: pointer; pointer-events: auto;
+    background: radial-gradient(circle at 34% 30%, #ffb38f 0%, #ff7a3d 28%, var(--accent) 52%, #d9480f 100%);
+    box-shadow:
+      0 0 28px rgba(255, 106, 43, .55),
+      0 0 90px rgba(255, 106, 43, .38),
+      0 0 180px rgba(255, 106, 43, .18),
+      inset -6px -10px 22px rgba(120, 30, 0, .35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bob::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid var(--accent); opacity: 0;
+  }
+  .bob:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
+  .bob.pushed { animation: squash .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .bob.pushed::after { animation: ripple .7s ease-out; }
+  @keyframes squash { 0% { transform: scale(1); } 30% { transform: scale(.86); } 100% { transform: scale(1); } }
+  @keyframes ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+
+  /* ---------- headline ---------- */
+  .stage {
+    position: absolute; z-index: 2; left: 0; right: 0;
+    top: calc(var(--pivot) + var(--len) - var(--h) * .56);
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .hl {
+    position: relative; width: 100%;
+    height: calc(var(--h) * 1.12);
+    font-size: var(--h); line-height: 1.12;
+  }
+  .layer {
+    position: absolute; inset: 0;
+    display: flex; justify-content: center; align-items: center;
+    white-space: nowrap;
+    font-weight: 800; letter-spacing: -.055em;
+    will-change: clip-path, filter, transform;
+  }
+  .layer span { display: inline-block; padding-right: .05em; }
+  .layer.flash { color: var(--accent); z-index: 3; text-shadow: 0 0 30px rgba(255, 106, 43, .45); }
+
+  .sub {
+    margin-top: calc(var(--h) * .14);
+    font-size: clamp(24px, 3.7vw, 66px);
+    font-weight: 300; letter-spacing: -.035em;
+  }
+  .cta {
+    pointer-events: auto;
+    margin-top: clamp(18px, 3vh, 34px);
+    display: inline-flex; align-items: center; gap: .6em;
+    font-size: 15px; font-weight: 500;
+    color: var(--muted);
+    position: relative; padding-bottom: 4px;
+    transition: color .3s;
+  }
+  .cta::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--accent); transform: scaleX(.25); transform-origin: left;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+  }
+  .cta:hover, .cta:focus-visible { color: var(--fg); outline: none; }
+  .cta:hover::after, .cta:focus-visible::after { transform: scaleX(1); }
+  .cta .arr { transition: transform .3s; }
+  .cta:hover .arr { transform: translateX(4px); }
+
+  /* ---------- contact ---------- */
+  #contact {
+    position: relative;
+    min-height: 80vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    gap: clamp(18px, 3vh, 32px);
+    padding: clamp(60px, 12vh, 140px) var(--pad);
+    border-top: 1px solid var(--line);
+  }
+  #contact .eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .24em; color: var(--muted);
+  }
+  #contact h2 {
+    font-size: clamp(48px, 10vw, 190px); font-weight: 800; letter-spacing: -.055em; line-height: .95;
+  }
+  #contact h2 em { font-style: normal; font-weight: 300; }
+  #contact .mail {
+    font-size: clamp(20px, 3vw, 44px); font-weight: 400; letter-spacing: -.03em;
+    border-bottom: 2px solid var(--accent); padding-bottom: .1em;
+    transition: color .3s;
+  }
+  #contact .mail:hover { color: var(--accent); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 640px) {
+    :root {
+      --pivot: 14px;
+      --len: clamp(180px, 44svh, 400px);
+      --bob: 58px;
+      --h: 11.4vw;
+    }
+    .pill { font-size: 13px; padding: .7em 1.1em; }
+    footer { flex-direction: column; gap: 8px; font-size: 10px; letter-spacing: .2em; }
+    .sub { font-size: 7.4vw; }
+  }
+  @media (max-height: 620px) and (min-width: 641px) {
+    :root { --len: 42svh; --h: clamp(40px, 7vw, 120px); }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .grain { animation: none; }
+    .bob.pushed, .bob.pushed::after { animation: none; }
+  }
+  .rm .pendulum { z-index: 1; }
+  .rm .bob { cursor: default; }
+  .rm .layer { transition: opacity .9s ease; clip-path: none !important; filter: none !important; transform: none !important; }
+  .rm .layer.flash { display: none; }
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="hero" id="top">
+    <header>
+      <a class="logo" href="#top" aria-label="orbitstudio home">orbit<b>studio</b></a>
+      <a class="pill" href="#contact"><i aria-hidden="true"></i>Let's talk</a>
+    </header>
+
+    <div class="arc" aria-hidden="true"></div>
+    <div class="pivot" aria-hidden="true"></div>
+    <div class="pendulum" id="pendulum">
+      <div class="rod" aria-hidden="true"></div>
+      <button class="bob" id="bob" type="button" aria-label="Give the pendulum a push"></button>
+    </div>
+
+    <div class="stage">
+      <h1 class="sr-only">Need branding, a website, an app, growth or SEO? We got you.</h1>
+      <div class="hl" id="hl" aria-hidden="true">
+        <div class="layer" id="layerA"><span>Need branding?</span></div>
+        <div class="layer" id="layerB"><span></span></div>
+        <div class="layer flash" id="flash"><span></span></div>
+      </div>
+      <p class="sub" aria-hidden="true">We got you.</p>
+      <a class="cta" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <footer>
+      <span>Design · Development · Growth</span>
+      <span>orbitstudio.co</span>
+    </footer>
+  </section>
+
+  <section id="contact">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's talk.<br><em>We got you.</em></h2>
+    <a class="mail" href="mailto:hello@orbitstudio.co">hello@orbitstudio.co</a>
+  </section>
+
+<script>
+(() => {
+  const WORDS = ["Need branding?", "Need a website?", "Need an app?", "Need to grow?", "Need SEO?"];
+
+  const BASE_AMP = 35;                 // degrees
+  const SWING_TIME = 1.8;              // seconds for one swing (left → right)
+  const OMEGA = Math.PI / SWING_TIME;  // angle = amp * sin(OMEGA * t)
+  const MAX_TILT = 6;                  // degrees of mouse parallax
+  const MAX_EXTRA = 30;                // extra degrees from pushes
+
+  const root = document.documentElement;
+  const hero = document.querySelector(".hero");
+  const pend = document.getElementById("pendulum");
+  const bob = document.getElementById("bob");
+  const hl = document.getElementById("hl");
+  const flash = document.getElementById("flash");
+  let cur = document.getElementById("layerA");   // layer showing / revealing the current word
+  let old = document.getElementById("layerB");   // layer holding the outgoing word
+
+  const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)");
+
+  let idx = -1;
+  let phase = -Math.PI / 2;   // start at the left extreme
+  let swing = null;           // index of the swing in progress
+  let dir = 1;                // +1 sweeping right, -1 sweeping left
+  let extra = 0, extraTarget = 0;
+  let tilt = 0, tiltTarget = 0;
+  let bounds = { l: 0, r: 0, w: 0 };
+  let last = 0, raf = 0, fadeTimer = 0;
+  let visible = true, reduced = reducedMQ.matches;
+
+  const text = (layer, t) => { layer.firstElementChild.textContent = t; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const inset = (right, left) =>
+    `inset(-40% ${clamp(right, 0, bounds.w)}px -40% ${clamp(left, 0, bounds.w)}px)`;
+
+  function resetStyle(el) {
+    el.style.clipPath = el.style.filter = el.style.transform = el.style.opacity = "";
+  }
+
+  // Horizontal span (px, relative to .hl) covered by the outgoing + incoming words.
+  function measure() {
+    const box = hl.getBoundingClientRect();
+    let l = Infinity, r = -Infinity;
+    for (const layer of [cur, old]) {
+      const span = layer.firstElementChild;
+      if (!span.textContent) continue;
+      const b = span.getBoundingClientRect();
+      l = Math.min(l, b.left - box.left);
+      r = Math.max(r, b.right - box.left);
+    }
+    if (!isFinite(l)) { l = 0; r = box.width; }
+    const pad = box.height * 0.2;    // room for skew and letter overhang
+    bounds = { l: l - pad, r: r + pad, w: box.width };
+  }
+
+  // Called at each extreme: the next word gets painted on during the coming swing.
+  function nextWord(direction) {
+    dir = direction;
+    [cur, old] = [old, cur];
+    idx = (idx + 1) % WORDS.length;
+    text(cur, WORDS[idx]);
+    text(flash, WORDS[idx]);
+    resetStyle(cur); resetStyle(old);
+    cur.style.zIndex = 2; old.style.zIndex = 1;
+    measure();
+  }
+
+  // p: 0 → 1 progress of the current swing (follows the bob's horizontal position).
+  function paint(p) {
+    const { l, r, w } = bounds;
+    const band = Math.max(40, bob.offsetWidth * 1.1);   // orange "wet paint" behind the edge
+    const x = dir > 0 ? l + (r - l) * p : r - (r - l) * p;
+
+    if (dir > 0) {
+      cur.style.clipPath = inset(w - x, 0);
+      old.style.clipPath = inset(0, x);
+      flash.style.clipPath = inset(w - x, x - band);
+    } else {
+      cur.style.clipPath = inset(0, x);
+      old.style.clipPath = inset(w - x, 0);
+      flash.style.clipPath = inset(w - x - band, x);
+    }
+    old.style.filter = `blur(${(p * 8).toFixed(2)}px)`;
+    old.style.transform = `skewX(${(-dir * p * 10).toFixed(2)}deg) translateX(${(dir * p * 2).toFixed(2)}%)`;
+    old.style.opacity = (1 - p * 0.75).toFixed(3);
+  }
+
+  function frame(now) {
+    const dt = clamp((now - last) / 1000, 0, 0.05);   // rAF time can precede `last` on the first frame
+    last = now;
+
+    phase += OMEGA * dt;
+    extraTarget *= Math.exp(-dt / 2.4);
+    extra += (extraTarget - extra) * (1 - Math.exp(-dt * 5));
+    tilt += (tiltTarget - tilt) * (1 - Math.exp(-dt * 3));
+
+    const angle = (BASE_AMP + extra) * Math.sin(phase) + tilt;
+    pend.style.transform = `rotate(${(-angle).toFixed(3)}deg)`;
+
+    // Swing k runs from one extreme (phase = kπ − π/2) to the next.
+    const k = Math.floor((phase + Math.PI / 2) / Math.PI);
+    if (k !== swing) {
+      swing = k;
+      nextWord(Math.abs(k % 2) === 0 ? 1 : -1);
+    }
+    const theta = phase + Math.PI / 2 - k * Math.PI;   // 0 … π within this swing
+    paint((1 - Math.cos(theta)) / 2);
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  function startMotion() {
+    stop();
+    root.classList.remove("rm");
+    if (idx < 0) text(cur, "");        // first swing paints "Need branding?" onto a blank stage
+    text(old, "");
+    resetStyle(cur); resetStyle(old);
+    phase = -Math.PI / 2;
+    swing = null;
+    if (visible) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function startReduced() {
+    stop();
+    root.classList.add("rm");
+    pend.style.transform = "rotate(0deg)";
+    if (idx < 0) idx = 0;
+    text(cur, WORDS[idx]); text(old, ""); text(flash, "");
+    resetStyle(cur); resetStyle(old);
+    cur.style.opacity = 1; old.style.opacity = 0;
+    fadeTimer = setInterval(() => {
+      idx = (idx + 1) % WORDS.length;
+      text(old, WORDS[idx]);
+      old.style.opacity = 1;
+      cur.style.opacity = 0;
+      [cur, old] = [old, cur];
+    }, 2000);
+  }
+
+  function stop() {
+    cancelAnimationFrame(raf); raf = 0;
+    clearInterval(fadeTimer); fadeTimer = 0;
+  }
+
+  const start = () => (reduced ? startReduced() : startMotion());
+
+  // ---------- interaction ----------
+  function push() {
+    if (reduced) return;
+    extraTarget = Math.min(MAX_EXTRA, extraTarget + 18);
+    bob.classList.remove("pushed");
+    void bob.offsetWidth;              // restart the squash animation
+    bob.classList.add("pushed");
+  }
+  bob.addEventListener("pointerdown", e => { e.preventDefault(); push(); });
+  bob.addEventListener("click", e => { if (e.detail === 0) push(); });   // keyboard
+
+  window.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    tiltTarget = clamp((e.clientX / innerWidth - 0.5) * 2, -1, 1) * MAX_TILT;
+  });
+  document.addEventListener("pointerleave", () => { tiltTarget = 0; });
+
+  let resizeRaf = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(measure);
+  });
+  if (document.fonts) document.fonts.ready.then(measure);
+
+  reducedMQ.addEventListener("change", e => { reduced = e.matches; start(); });
+
+  // Pause the loop while the hero is scrolled out of view.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (reduced) return;
+    if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }).observe(hero);
+
+  start();
+})();
+</script>
+</body>
+</html>
