@@ -1,0 +1,56 @@
+/* Kilimanjaro Kuje — bold, bright, quick. Fulfils the restaurant kit's theme contract. */
+
+:global(html):has(.site) {
+  --bg: #0c1510;           /* deep leaf */
+  --fg: #f6f2e8;
+  --accent: #ff5a36;       /* tomato */
+  --accent-2: #ffc93c;     /* sunshine */
+  --surface: #122018;
+  --surface-2: #182a1f;
+  --grain: .06;
+  --word-0: #ffc93c;
+  --word-1: #ff7b5c;
+  --word-2: #7fe0a5;
+  --word-3: #8fd3ff;
+  --word-4: #f6f2e8;
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #fbf6ec;
+  --fg: #12261a;
+  --accent: #e0401c;
+  --accent-2: #a86f00;
+  --surface: #f2eadb;
+  --surface-2: #e9dfcb;
+  --grain: .04;
+  --word-0: #a86f00;
+  --word-1: #c7361a;
+  --word-2: #1f7a47;
+  --word-3: #1e5f99;
+  --word-4: #12261a;
+}
+
+.site {
+  --display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -.045em;
+  --em-style: normal;
+  --em-weight: 800;
+  --wordmark-weight: 800;
+  --radius: 22px;
+  --on-accent: #fff;
+  --ease: cubic-bezier(.3, .8, .2, 1);
+  --max: 1360px;
+
+  --pendulum-font: var(--display);
+  --pendulum-weight: 800;
+  --pendulum-tracking: -.05em;
+  --pendulum-sub-font: var(--display);
+  --pendulum-sub-weight: 400;
+  --pendulum-h: clamp(44px, 8.6vw, 164px);
+  --footer-mark-size: clamp(56px, 13.5vw, 260px);
+
+  min-height: 100svh;
+}
+@media (max-width: 640px) {
+  .site { --pendulum-h: 10.8vw; }
+}

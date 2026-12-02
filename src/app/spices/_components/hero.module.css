@@ -107,3 +107,9 @@
   .hero::before { animation: none; }
   .open i { animation: none; }
 }
+
+/* phones: the menu sheet carries the call to action and theme switch */
+@media (max-width: 640px) {
+  .actions .pill, .actions .toggle { display: none; }
+  .bar { padding: 16px 18px; }
+}

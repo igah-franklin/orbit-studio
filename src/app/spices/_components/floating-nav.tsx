@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MenuTrigger } from "@/components/mobile-menu";
 import { nav } from "../_content/site";
 import Wordmark from "./wordmark";
 import styles from "./floating-nav.module.css";
@@ -35,6 +36,7 @@ export default function FloatingNav() {
         <a href="#reserve" className={styles.book}>
           Book
         </a>
+        <MenuTrigger className={styles.menu} />
       </nav>
     </div>
   );

@@ -1,0 +1,55 @@
+/* NicoDelish — adire indigo and palm-oil gold. Fulfils the restaurant kit's theme contract. */
+
+:global(html):has(.site) {
+  --bg: #0d1028;           /* adire indigo */
+  --fg: #f7efe0;           /* fresh cream */
+  --accent: #f2862e;       /* palm oil */
+  --accent-2: #f3c969;     /* garri gold */
+  --surface: #131737;
+  --surface-2: #1a1f45;
+  --grain: .08;
+  --word-0: #f3c969;
+  --word-1: #ff9b5e;
+  --word-2: #b9de7a;
+  --word-3: #ffc9a8;
+  --word-4: #a9b8ff;
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #fbf3e4;
+  --fg: #171b3a;
+  --accent: #c4600a;
+  --accent-2: #2a3a8f;
+  --surface: #f3e8d3;
+  --surface-2: #eadcc1;
+  --grain: .05;
+  --word-0: #9a5d05;
+  --word-1: #b4400f;
+  --word-2: #3f6b1f;
+  --word-3: #8c2f3c;
+  --word-4: #2a3a8f;
+}
+
+.site {
+  --display: var(--font-dm-serif), "DM Serif Display", Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: -.025em;
+  --em-style: italic;
+  --em-weight: 400;
+  --wordmark-weight: 400;
+  --radius: 32px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --max: 1340px;
+
+  --pendulum-font: var(--display);
+  --pendulum-weight: 400;
+  --pendulum-tracking: -.03em;
+  --pendulum-sub-font: var(--display);
+  --pendulum-sub-style: italic;
+  --pendulum-sub-weight: 400;
+  --pendulum-h: clamp(44px, 8.2vw, 156px);
+
+  min-height: 100svh;
+}
+@media (max-width: 640px) {
+  .site { --pendulum-h: 10.4vw; }
+}

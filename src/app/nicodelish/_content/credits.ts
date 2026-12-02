@@ -1,0 +1,96 @@
+import type { Credit } from "@/components/restaurant";
+
+/** Photos in /public/restaurants/nicodelish, all from Wikimedia Commons. Their licences require this attribution. */
+export const credits: Credit[] = [
+  {
+    subject: "Egusi soup April",
+    author: "Sasu photography",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Egusi_soup_April.jpg",
+  } /* hero.jpg */,
+  {
+    subject: "Egusi soup with pounded yam and assorted meats",
+    author: "Onyenachi64",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Egusi_soup_with_pounded_yam_and_assorted_meats.jpg",
+  } /* story.jpg */,
+  {
+    subject: "Afang soup and pounded yam 03",
+    author: "Joan Onanyo",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Afang_soup_and_pounded_yam_03.jpg",
+  } /* soups.jpg */,
+  {
+    subject: "Ofada Rice and Sauce, complimented with Moimoi, Egg, Plantain and…",
+    author: "Cherish Aurora",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Ofada_Rice_and_Sauce,_complimented_with_Moimoi,_Egg,_Plantain_and_Assorted_Meat.jpg",
+  } /* rice.jpg */,
+  {
+    subject: "Assorted meat pepper soup at Lagos Island",
+    author: "bob walker",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Assorted_meat_pepper_soup_at_Lagos_Island.jpg",
+  } /* pepper-soup.jpg */,
+  {
+    subject: "Zobo drink",
+    author: "Lyndadelz",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Zobo_drink.jpg",
+  } /* drinks.jpg */,
+  {
+    subject: "Plates of Egusi Soup with vegetables and wrapped Pounded Yam",
+    author: "James Moore200",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Plates_of_Egusi_Soup_with_vegetables_and_wrapped_Pounded_Yam.jpg",
+  } /* takeaway.jpg */,
+  {
+    subject: "Jollof rice with vegetable",
+    author: "Segun Famisa",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Jollof_rice_with_vegetable.jpg",
+  } /* sunday.jpg */,
+  {
+    subject: "Small chops in a tray",
+    author: "James Moore200",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Small_chops_in_a_tray.jpg",
+  } /* catering.jpg */,
+  {
+    subject: "Egusi soup in a plate",
+    author: "Tesleemah",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Egusi_soup_in_a_plate.jpg",
+  } /* egusi.jpg */,
+  {
+    subject: "Ogbono soup",
+    author: "Xtacywura",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Ogbono_soup.jpg",
+  } /* ogbono.jpg */,
+  {
+    subject: "Afang soup",
+    author: "Ukpong1",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Afang_soup.jpg",
+  } /* afang.jpg */,
+  {
+    subject: "Banga Soup",
+    author: "Ehinomen55",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Banga_Soup.jpg",
+  } /* banga.jpg */,
+];

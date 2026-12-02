@@ -11,7 +11,8 @@ export const site = {
   email: "hello@spicesbyvii.com",
   phone: "+00 000 000 0000",
   address: ["17 Saffron Row", "Old Town"],
-  mapUrl: "https://maps.google.com",
+  /** The restaurant's Google Maps listing. */
+  mapUrl: "https://share.google/dtr676ZSEfwG1RSU6",
   social: [
     { label: "Instagram", href: "#" },
     { label: "TikTok", href: "#" },
