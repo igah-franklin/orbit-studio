@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // CSS Modules are left out: `as: "*.css"` would rename them to `*.module.css.css`,
+        // so they'd lose their scoped class names. They don't use Tailwind anyway.
+        condition: { not: { path: "*.module.css" } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

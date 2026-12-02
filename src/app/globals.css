@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
+/*
+ * App-wide foundation only. Each site (landing, /spices) sets its own palette
+ * on <html> from its CSS module, e.g. `:global(html):has(.site) { --bg: … }`,
+ * so the body, the theme reveal and every shared component pick it up.
+ */
+
+/* Registered so the pendulum hero's glow can animate between word colours. */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff6a2b;
+}
+
+/* ---------- base tokens (fallbacks; sites override) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --fg: #f4f1ec;
+  --accent: #ff6a2b;
+  --grain: .085;
+  --pad: clamp(20px, 3.2vw, 48px);
+  --font-body: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1ec;
+  --fg: #16130f;
+  --accent: #f05a1a;
+  --grain: .06;
+}
+:root {
+  --muted: color-mix(in srgb, var(--fg) 55%, transparent);
+  --line: color-mix(in srgb, var(--fg) 16%, transparent);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ---------- reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .5s ease, color .5s ease;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- theme reveal (see components/theme/theme-toggle.tsx) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+/* skip colour fades while the reveal runs, but keep the toggle's icon morph */
+.theme-switching *:not([data-theme-toggle], [data-theme-toggle] *),
+.theme-switching *:not([data-theme-toggle])::before,
+.theme-switching *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

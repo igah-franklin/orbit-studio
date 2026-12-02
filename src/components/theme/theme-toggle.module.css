@@ -1,0 +1,36 @@
+/* Sun ↔ moon button. Colours come from the host site's --fg / --bg / --accent / --line. */
+.toggle {
+  position: relative;
+  display: grid; place-items: center;
+  width: 46px; height: 46px; flex: none;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--fg);
+  cursor: pointer; overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .3s, color .3s;
+}
+.toggle::before {                 /* accent fill that blooms on hover */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.toggle:hover, .toggle:focus-visible { border-color: var(--accent); color: var(--bg); outline: none; }
+.toggle:hover::before, .toggle:focus-visible::before { transform: scale(1); }
+.toggle:active svg { scale: .85; }
+.toggle svg {
+  position: relative; width: 20px; height: 20px;
+  transition: transform .7s cubic-bezier(.5, 1.6, .4, 1), scale .2s;
+}
+.core, .rays {
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .6s cubic-bezier(.5, 1.5, .4, 1), opacity .4s;
+}
+.cut { transition: transform .6s cubic-bezier(.5, 1.5, .4, 1); }
+
+/* light → sun */
+:global(html[data-theme="light"]) .toggle svg { transform: rotate(90deg); }
+/* dark → moon: core swells, rays retract, a shadow slides in to carve the crescent */
+:global(html:not([data-theme="light"])) .toggle svg { transform: rotate(-40deg); }
+:global(html:not([data-theme="light"])) .core { transform: scale(1.75); }
+:global(html:not([data-theme="light"])) .rays { transform: scale(.4) rotate(-90deg); opacity: 0; }
+:global(html:not([data-theme="light"])) .cut { transform: translateX(-11px); }
