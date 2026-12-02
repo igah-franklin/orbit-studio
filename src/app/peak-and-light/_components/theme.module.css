@@ -1,0 +1,55 @@
+/* The Peak&Light — graphite peaks, gold light. Fulfils the restaurant kit's theme contract. */
+
+:global(html):has(.site) {
+  --bg: #0f1113;           /* graphite */
+  --fg: #f3eee4;           /* candle-lit linen */
+  --accent: #e8b04f;       /* lamp gold */
+  --accent-2: #a9c4d8;     /* morning mist */
+  --surface: #16191c;
+  --surface-2: #1d2125;
+  --grain: .07;
+  --word-0: #f6d28b;       /* dawn gold   */
+  --word-1: #ffb07a;       /* apricot     */
+  --word-2: #c9d6ff;       /* ice         */
+  --word-3: #f3a6b8;       /* alpenglow   */
+  --word-4: #a9e2d4;       /* glacier     */
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #f6f1e7;
+  --fg: #171a1e;
+  --accent: #b5741a;
+  --accent-2: #3d5f7a;
+  --surface: #ede5d6;
+  --surface-2: #e3d9c6;
+  --grain: .05;
+  --word-0: #8a5a10;
+  --word-1: #b0461c;
+  --word-2: #34508f;
+  --word-3: #9c3456;
+  --word-4: #2c6b5c;
+}
+
+.site {
+  --display: var(--font-cormorant), "Cormorant", Georgia, serif;
+  --display-weight: 500;
+  --display-tracking: -.03em;
+  --em-style: italic;
+  --em-weight: 400;
+  --wordmark-weight: 600;
+  --radius: 4px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --max: 1320px;
+
+  --pendulum-font: var(--display);
+  --pendulum-weight: 500;
+  --pendulum-tracking: -.03em;
+  --pendulum-sub-font: var(--display);
+  --pendulum-sub-style: italic;
+  --pendulum-sub-weight: 400;
+  --pendulum-h: clamp(46px, 8.8vw, 168px);
+
+  min-height: 100svh;
+}
+@media (max-width: 640px) {
+  .site { --pendulum-h: 11vw; }
+}

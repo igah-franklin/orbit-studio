@@ -41,3 +41,10 @@
   .links { display: none; }
   .nav { gap: 10px; }
 }
+
+/* below 960px the section links live in the menu sheet */
+.nav .menu { width: 40px; height: 40px; }
+@media (max-width: 959px) {
+  .links { display: none; }
+  .nav { gap: 8px; }
+}

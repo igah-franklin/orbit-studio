@@ -1,0 +1,57 @@
+/* Kilimanjaro Kuje — roasted tomato, saffron and cream for a warm restaurant feel. */
+
+:global(html):has(.site) {
+  --bg: #18110d;           /* roasted espresso */
+  --fg: #fff3e4;           /* warm cream */
+  --accent: #f0783d;       /* roasted tomato */
+  --accent-2: #f2bd4f;     /* saffron */
+  --surface: #241812;
+  --surface-2: #302219;
+  --grain: .05;
+  --on-accent: #25140c;
+  --word-0: #f5c85b;
+  --word-1: #ff8861;
+  --word-2: #9dc576;
+  --word-3: #ecaa83;
+  --word-4: #fff0d9;
+}
+:global(html[data-theme="light"]):has(.site) {
+  --bg: #fbf4e8;
+  --fg: #261a11;
+  --accent: #b4472b;
+  --accent-2: #8c5d13;
+  --surface: #f1e5d3;
+  --surface-2: #e7d7c1;
+  --grain: .04;
+  --on-accent: #fff7ed;
+  --word-0: #8c5d13;
+  --word-1: #b4472b;
+  --word-2: #506f2b;
+  --word-3: #934c32;
+  --word-4: #261a11;
+}
+
+.site {
+  --display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -.045em;
+  --em-style: normal;
+  --em-weight: 800;
+  --wordmark-weight: 800;
+  --radius: 22px;
+  --ease: cubic-bezier(.3, .8, .2, 1);
+  --max: 1360px;
+
+  --pendulum-font: var(--display);
+  --pendulum-weight: 800;
+  --pendulum-tracking: -.05em;
+  --pendulum-sub-font: var(--display);
+  --pendulum-sub-weight: 400;
+  --pendulum-h: clamp(44px, 8.6vw, 164px);
+  --footer-mark-size: clamp(56px, 13.5vw, 260px);
+
+  min-height: 100svh;
+}
+@media (max-width: 640px) {
+  .site { --pendulum-h: 10.8vw; }
+}

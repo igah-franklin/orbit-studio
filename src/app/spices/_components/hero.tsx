@@ -1,4 +1,5 @@
 import { PendulumCta, PendulumHero } from "@/components/pendulum";
+import { MenuTrigger } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme";
 import { hero, nav } from "../_content/site";
 import Wordmark from "./wordmark";
@@ -19,11 +20,12 @@ export default function Hero() {
           ))}
         </nav>
         <div className={styles.actions}>
-          <ThemeToggle />
+          <ThemeToggle className={styles.toggle} />
           <a className={styles.pill} href="#reserve">
             <i aria-hidden="true" />
             Book a table
           </a>
+          <MenuTrigger />
         </div>
       </header>
 
