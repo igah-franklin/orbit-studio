@@ -19,7 +19,6 @@
   outline: none;
 }
 
-/* Abstract "fire" artwork in each card's spice colour — no photography needed. */
 .art {
   position: relative; overflow: hidden;
   aspect-ratio: 4 / 3.4;
@@ -28,7 +27,11 @@
   background:
     radial-gradient(90% 70% at 50% 120%, color-mix(in srgb, var(--hue) 85%, transparent), transparent 70%),
     radial-gradient(50% 40% at 80% 10%, color-mix(in srgb, var(--hue) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(18, 12, 8, .06) 8%, rgba(18, 12, 8, .68) 100%),
+    var(--photo),
     var(--surface-2);
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover, 100% 100%;
+  background-position: center, center, center, center, center;
   transition: background-color .5s;
 }
 .flame {

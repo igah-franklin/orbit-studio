@@ -23,7 +23,11 @@ export default function Experiences() {
         <ul className={styles.cards}>
           {experiences.map((x, i) => (
             <Reveal as="li" key={x.title} delay={i * 120}>
-              <a href="#reserve" className={styles.card} style={{ "--hue": x.hue } as CSSProperties}>
+              <a
+                href="#reserve"
+                className={styles.card}
+                style={{ "--hue": x.hue, "--photo": "url(" + x.image + ")" } as CSSProperties}
+              >
                 <span className={styles.art} aria-hidden="true">
                   <span className={styles.flame} />
                   <span className={styles.big}>{x.numeral}</span>

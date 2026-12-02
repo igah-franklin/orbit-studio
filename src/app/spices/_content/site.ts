@@ -204,6 +204,7 @@ export const experiences = [
     text: "Eight seats facing the fire. Watch every plate leave the pass and talk spice with the cooks.",
     meta: "Walk-ins welcome",
     hue: "#e3a73f",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=84",
   },
   {
     numeral: "II",
@@ -211,6 +212,7 @@ export const experiences = [
     text: "Our tasting menu: seven courses, one for each spice in the blend, with optional pairings.",
     meta: "Thursday – Saturday",
     hue: "#e0562a",
+    image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=84",
   },
   {
     numeral: "III",
@@ -218,6 +220,7 @@ export const experiences = [
     text: "A private room for up to eighteen, with a menu built around your table and your occasion.",
     meta: "By enquiry",
     hue: "#9b2f4b",
+    image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=84",
   },
 ];
 

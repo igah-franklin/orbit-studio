@@ -22,6 +22,20 @@ export default function Story() {
           ))}
         </h2>
 
+        <Reveal className={styles.visual} delay={120}>
+          <figure
+            className={styles.photo}
+            role="img"
+            aria-label="A fire-grilled meal set out for sharing at a warmly lit restaurant table"
+          >
+            <figcaption>
+              <span>From the fire</span>
+              <strong>Made for passing around.</strong>
+            </figcaption>
+            <span className={styles.photoMark} aria-hidden="true">VII</span>
+          </figure>
+        </Reveal>
+
         <Reveal className={styles.body} delay={200}>
           <p className={ui.lede}>{story.body}</p>
           <dl className={styles.figures}>

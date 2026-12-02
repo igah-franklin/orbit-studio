@@ -1,10 +1,10 @@
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   grid-template-areas:
     "intro intro"
     "statement statement"
-    ". body";
+    "visual body";
   row-gap: clamp(32px, 5vh, 56px);
   column-gap: clamp(32px, 6vw, 120px);
 }
@@ -22,6 +22,43 @@
 .statement em {
   font-style: italic; font-weight: 300; color: var(--accent);
   font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.visual { grid-area: visual; min-width: 0; }
+.photo {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: end;
+  min-height: clamp(360px, 38vw, 520px);
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(18, 12, 8, .04) 24%, rgba(18, 12, 8, .18) 48%, rgba(18, 12, 8, .85) 100%),
+    url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=86") center / cover;
+  box-shadow: 0 32px 80px -46px rgba(0, 0, 0, .7);
+}
+.photo::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(125deg, rgba(225, 153, 66, .2), transparent 46%);
+  mix-blend-mode: screen;
+}
+.photo figcaption { display: grid; gap: 8px; color: #f8efe2; }
+.photo figcaption span {
+  font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(248, 239, 226, .72);
+}
+.photo figcaption strong {
+  font-family: var(--serif); font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1; font-weight: 400; letter-spacing: -.035em;
+}
+.photoMark {
+  position: absolute; top: 24px; right: 28px;
+  display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgba(248, 239, 226, .55);
+  color: #f8efe2; font-family: var(--serif); font-style: italic; font-size: 18px;
+  backdrop-filter: blur(8px);
 }
 
 .body { grid-area: body; display: grid; gap: clamp(32px, 5vh, 48px); }
@@ -69,7 +106,8 @@
 .pillar p { font-size: 15px; line-height: 1.65; color: var(--muted); max-width: 36ch; }
 
 @media (max-width: 860px) {
-  .grid { grid-template-columns: 1fr; grid-template-areas: "intro" "statement" "body"; }
+  .grid { grid-template-columns: 1fr; grid-template-areas: "intro" "statement" "visual" "body"; }
+  .photo { min-height: clamp(300px, 68vw, 460px); }
   .pillars { grid-template-columns: 1fr; }
   .pillar + .pillar { padding-left: 0; border-left: 0; }
   .pillar { padding-bottom: 32px; }

@@ -1,10 +1,40 @@
 .hero {
+  --bg: #120c08;
+  --fg: #f4eadb;
+  --muted: rgba(244, 234, 219, .72);
+  --line: rgba(244, 234, 219, .24);
+  --accent: #e0562a;
+  --gold: #e3a73f;
+  --word-0: #f2b54f;
+  --word-1: #ff8a5c;
+  --word-2: #f2d16b;
+  --word-3: #b6d394;
+  --word-4: #ee9aa8;
   position: relative;
   height: 100vh; height: 100svh;
   min-height: 600px;
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden;
   isolation: isolate;
+  background: #120c08;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(17, 11, 7, .66) 0%, rgba(17, 11, 7, .17) 26%, rgba(17, 11, 7, .34) 58%, rgba(17, 11, 7, .88) 100%),
+    linear-gradient(90deg, rgba(17, 11, 7, .48) 0%, transparent 42%, rgba(17, 11, 7, .28) 100%),
+    radial-gradient(58% 52% at 52% 44%, rgba(215, 141, 57, .19), transparent 72%),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2400&q=88");
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center, center, center, center 55%;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  animation: hero-drift 28s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  to { transform: scale(1.075) translateY(-.4%); }
 }
 
 .bar {
@@ -74,5 +104,6 @@
   .foot { grid-template-columns: 1fr; justify-items: center; gap: 8px; font-size: 10px; letter-spacing: .2em; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
   .open i { animation: none; }
 }
